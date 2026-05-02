@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Shader Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <canvas id="main-canvas"></canvas>
+
+        <div id="ui-container">
+            <div class="panel">
+                <h1>Elite Shader Gen</h1>
+                <div class="control-group">
+                    <label>Presets</label>
+                    <select id="preset-select">
+                        <!-- Presets will be populated by JS -->
+                    </select>
+                </div>
+
+                <div id="controls">
+                    <!-- Dynamic sliders will be here -->
+                </div>
+
+                <div class="actions">
+                    <button id="toggle-elite">Toggle Elite Mode: OFF</button>
+                    <button id="export-vanilla">Export Vanilla</button>
+                    <button id="export-react">Export React (R3F)</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="export-modal" class="hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <textarea id="export-code" readonly></textarea>
+                <button id="copy-code">Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js CDN -->
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+          }
+        }
+      </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
